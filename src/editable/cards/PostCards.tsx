@@ -45,11 +45,19 @@ export function getEditablePostImage(post?: SitePost | null) {
 }
 
 export function getEditableTitle(post?: SitePost | null) {
-  return mediaTitles[stablePostIndex(post)]
+  return post?.title?.trim() || mediaTitles[stablePostIndex(post)]
 }
 
 export function getEditableExcerpt(post?: SitePost | null, limit = 150) {
-  const value = mediaDescriptions[stablePostIndex(post, mediaDescriptions.length)]
+  const content = post?.content && typeof post.content === 'object' ? post.content as Record<string, unknown> : {}
+  const raw =
+    (typeof content.description === 'string' && content.description) ||
+    (typeof content.summary === 'string' && content.summary) ||
+    (typeof content.body === 'string' && content.body) ||
+    post?.summary ||
+    ''
+  const clean = raw.replace(/<[^>]*>/g, ' ').replace(/&[a-z]+;/gi, ' ').replace(/\s+/g, ' ').trim()
+  const value = clean || (post ? '' : mediaDescriptions[stablePostIndex(post, mediaDescriptions.length)])
   return value.length > limit ? `${value.slice(0, limit).trim()}...` : value
 }
 

@@ -51,9 +51,8 @@ const getImages = (post: SitePost) => {
 }
 
 const getBody = (post: SitePost) => {
-  const title = getEditableTitle(post)
-  const summary = getEditableExcerpt(post, 220)
-  return `${title}\n\n${summary}\n\nThis media distribution update is prepared for teams that want clearer announcements, broader publisher-style reach, and practical coverage reporting. The campaign can support press releases, product launches, reputation updates, agency workflows, and brand visibility programs.\n\nEach release can include a focused headline, supporting summary, relevant links, images, company details, and reporting notes so the announcement is easier to review, publish, and track.`
+  const content = getContent(post)
+  return asText(content.body) || asText(content.description) || asText(content.details) || post.summary || 'Details will appear here once available.'
 }
 
 const escapeHtml = (value: string) => value
